@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Go + HTMX + MinIO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <style>
+    main { max-width: 900px; margin: 2rem auto; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    table td { vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <main>
+    <hgroup>
+      <h1>Simple Media Bucket</h1>
+      <p>Upload files to MinIO, list them, view via presigned URL, or delete.</p>
+    </hgroup>
+
+    <form hx-post="/upload" hx-target="#list" hx-swap="outerHTML" enctype="multipart/form-data">
+      <div class="grid">
+        <input type="file" name="file" required />
+        <button type="submit">Upload</button>
+      </div>
+    </form>
+
+    <article id="list" hx-get="/list" hx-trigger="load" hx-swap="outerHTML">
+      <!-- list.html will replace me -->
+      <progress>Loading…</progress>
+    </article>
+
+    <footer style="margin-top:2rem; opacity:.7">
+      <small>Powered by Go, HTMX, and MinIO.</small>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<article id="list">
+  <header>
+    <strong>Objects</strong>
+  </header>
+
+  {{ if . }}
+  <table role="grid">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Size</th>
+        <th>Last Modified</th>
+        <th style="width:180px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range . }}
+      <tr>
+        <td class="mono">{{ .Name }}</td>
+        <td>{{ .Size }} B</td>
+        <td>{{ .LastModified.Format "2006-01-02 15:04:05" }}</td>
+        <td>
+          <a href="{{ .ViewURL }}" target="_blank">View</a>
+          <form style="display:inline"
+                hx-post="/delete"
+                hx-target="#list"
+                hx-swap="outerHTML">
+            <input type="hidden" name="name" value="{{ .Name }}">
+            <button type="submit" class="secondary">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+  {{ else }}
+  <p>No files yet. Upload one above!</p>
+  {{ end }}
+</article>
